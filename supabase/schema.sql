@@ -1,3 +1,4 @@
+-- Escargo: Supabase schema for the garage website and staff dashboard
 -- Escargo garage schema (applied to Supabase project "Escargo")
 
 create table public.garage_staff (

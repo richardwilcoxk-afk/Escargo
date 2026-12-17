@@ -1,4 +1,4 @@
-# Escargo – garage website and dashboard
+# Escargo – website and staff dashboard
 
 **Live website:** https://escargo-ie.netlify.app  
 **Staff dashboard:** https://escargo-ie.netlify.app/dashboard.html
