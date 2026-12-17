@@ -1,9 +1,9 @@
 # Escargo – garage website and dashboard
 
-**Live website:** https://demo-garage-ie.netlify.app  
-**Staff dashboard:** https://demo-garage-ie.netlify.app/dashboard.html
+**Live website:** https://escargo-ie.netlify.app  
+**Staff dashboard:** https://escargo-ie.netlify.app/dashboard.html
 
-Static site hosted on Netlify (`demo-garage-ie.netlify.app`) with data in the Supabase project **Escargo**.
+Static site hosted on Netlify (`escargo-ie.netlify.app`) with data in the Supabase project **Escargo**.
 
 - `index.html` – public garage website (Irish reg quote, services, tyres, NCT date check, contact form → `garage_enquiries`).
 - `dashboard.html` – staff dashboard (sign in / create account, overview, bookings, customers, services, enquiries, team).
