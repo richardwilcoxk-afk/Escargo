@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Garage · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f5f4;--card:#fff;--ink:#121614;--mute:#6b7571;--line:#e7ebe9;--g:#22c55e;--gd:#15803d;--gl:#a7f0c1;--gs:#e9f9ef;--soft:#f6f8f7;--red:#ef4444;--rs:#fde8e8;--pur:#a78bfa;--ps:#efeafe;--amb:#f59e0b;--as:#fef3d7}
+:root.dark{color-scheme:dark;--bg:#0c110f;--card:#141b18;--ink:#eef3f0;--mute:#93a09a;--line:#242e2a;--gs:#11301f;--soft:#1a2320;--rs:#3a1717;--ps:#2a2240;--as:#3a2c0d}
+*{box-sizing:border-box}html,body{margin:0}body{font:14px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}a{color:inherit}
+.hide{display:none!important}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lcard{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;display:grid;gap:14px}
+.lcard h1{margin:0;font-size:22px}.lcard p{margin:0;color:var(--mute)}
+label{display:grid;gap:6px;font-weight:500;font-size:13px}
+input,select,textarea{border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:10px 12px;outline:none;min-height:40px}
+input:focus,select:focus,textarea:focus{border-color:var(--g);box-shadow:0 0 0 3px color-mix(in srgb,var(--g) 25%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;text-decoration:none}
+.btn:hover{background:var(--soft)}.btn.p{background:var(--gl);border-color:var(--gl);color:#0b3b1d;font-weight:600}.btn.p:hover{filter:brightness(.96)}
+.btn.link{border:0;background:none;color:var(--gd);padding:0;min-height:0;font-weight:600}
+.msg{font-size:13px;color:var(--mute);min-height:1em}.msg.err{color:var(--red)}
+.logo{font:italic 700 22px/1 Inter;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:8px}.logo b{font-style:normal;background:var(--g);color:#fff;border-radius:8px;font-size:13px;padding:5px 6px}
+/* app */
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+aside{padding:22px 16px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--line);background:var(--card);position:sticky;top:0;height:100vh;overflow:auto}
+aside .logo{margin:0 6px 22px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+.nav:hover{background:var(--soft)}.nav.on{background:#0f1a14;color:#fff}:root.dark .nav.on{background:var(--gl);color:#0b3b1d}
+.nav svg{width:17px;height:17px;flex:none}.nav .n{margin-left:auto;background:var(--gl);color:#0b3b1d;font-size:11px;font-weight:600;border-radius:6px;padding:1px 7px}
+.sec{color:var(--mute);font-size:13px;margin:18px 12px 6px}
+.tog{margin-left:auto;width:30px;height:18px;border-radius:10px;background:var(--line);position:relative}.tog::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}:root.dark .tog{background:var(--g)}:root.dark .tog::after{left:14px}
+main{padding:22px 26px 40px;min-width:0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{margin:0 auto 0 0;font-size:24px;font-weight:600}
+.search{position:relative}.search input{padding-left:34px;width:220px;background:var(--card)}.search svg{position:absolute;left:11px;top:12px;width:16px;height:16px;color:var(--mute)}
+.top select{background:var(--card)}
+.avatar{width:40px;height:40px;border-radius:12px;background:var(--gs);display:grid;place-items:center;font-weight:700;color:var(--gd);border:1px solid var(--line);cursor:pointer}
+.menuBtn{display:none}
+.grid{display:grid;gap:16px}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.ch h2{margin:0;font-size:16px;font-weight:600}
+.ch .i{width:18px;height:18px;border:1.5px solid var(--mute);border-radius:50%;display:grid;place-items:center;font-size:10px;color:var(--mute);font-weight:700}
+.kpi .row{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:18px}
+.kpi b{font-size:30px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.delta{font-size:11px;color:var(--mute);text-align:right;line-height:1.3}.delta span{display:inline-flex;gap:3px;align-items:center;font-weight:600;color:var(--gd)}.delta span.dn{color:var(--red)}
+.delta span::before{content:"▲";font-size:8px;background:var(--g);color:#fff;border-radius:3px;padding:1px 2px}.delta span.dn::before{content:"▼";background:var(--red)}
+.mid{grid-template-columns:minmax(0,.75fr) minmax(0,1.2fr) minmax(0,1.2fr);margin-top:16px}
+.stat{background:linear-gradient(160deg,#e9f1fd,#eef9f1);display:flex;flex-direction:column}:root.dark .stat{background:linear-gradient(160deg,#16202c,#13241a)}
+.gauge{position:relative;margin:4px auto 0;width:100%;max-width:200px}.gauge svg{width:100%;display:block}
+.gauge .c{position:absolute;left:0;right:0;bottom:6px;text-align:center}.gauge .c b{font-size:24px;display:block}.gauge .c small{color:var(--mute);font-size:11px}
+.leg{display:flex;gap:12px;font-size:11px;color:var(--mute);margin:8px 0}.leg i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gd);margin-right:5px}.leg i.l{background:var(--gl)}
+.tip{font-size:11px;color:var(--mute);margin:6px 0 10px}.tip b{display:block;color:var(--ink);font-size:12px;margin-bottom:2px}
+.stat .btn{margin-top:auto;background:var(--gl);border:0;width:100%;font-size:12px;min-height:34px}
+.at{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 10px;align-items:center}
+.at .nums{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}.at .nums b{font-size:28px;font-weight:600;letter-spacing:-.02em;display:block}.at .nums small{color:var(--mute);font-size:11px}
+.at svg{width:100%;height:auto}
+.rg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:12px;align-items:end;height:calc(100% - 34px)}
+.rg .big{font-size:30px;font-weight:600}.rg .ic{width:20px;height:20px;border-radius:5px;background:var(--g);color:#fff;display:grid;place-items:center;font-size:11px;margin-bottom:8px}
+.bars{display:flex;gap:7px;align-items:flex-end;height:180px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative;background:var(--soft);border-radius:10px}
+.bars i{display:block;background:linear-gradient(var(--gl),#86e3a8);border-radius:10px;min-height:6px;position:relative}
+.bars i.max{background:linear-gradient(#7ee0a0,var(--g))}
+.bars i em{position:absolute;left:50%;top:14px;transform:translateX(-50%) rotate(-90deg);transform-origin:center;font-style:normal;font-size:11px;font-weight:600;color:#0b3b1d;white-space:nowrap}
+.bars small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:var(--mute)}
+.bot{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:16px}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;font-size:12px;padding:8px 8px;color:var(--ink)}td{padding:9px 8px;font-size:13px;white-space:nowrap;color:var(--mute);border-top:1px solid var(--line)}
+td.s{color:var(--ink)}tr.click{cursor:pointer}tr.click:hover td{background:var(--soft)}
+.pill{display:inline-block;border-radius:7px;padding:2px 9px;font-size:12px;font-weight:500;white-space:nowrap}
+.Completed{background:#bff2cf;color:#0b5a28}.Booked{background:#ddd5fd;color:#4c2fa8}.In.workshop,.Inworkshop{background:var(--as);color:#8a5a00}.Cancelled{background:#f9b4b4;color:#8a1111}
+:root.dark .Completed{background:#1c4d2e;color:#b8f2cb}:root.dark .Booked{background:#33295a;color:#d7cdfd}:root.dark .Cancelled{background:#5a1f1f;color:#f9c4c4}
+.cty{display:grid;gap:10px}.cty div{display:grid;grid-template-columns:90px minmax(0,1fr) 40px;gap:10px;align-items:center;font-size:12px}
+.cty .b{height:10px;border-radius:6px;background:var(--soft);overflow:hidden}.cty .b i{display:block;height:100%;background:var(--g);border-radius:6px}
+.cty span:last-child{text-align:right;color:var(--mute)}
+.flags{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--mute);margin-bottom:12px}.flags b{color:var(--ink);font-weight:600}
+.wrapT{overflow-x:auto}
+.empty{color:var(--mute);padding:20px 0;text-align:center}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);color:var(--ink);width:min(460px,94vw)}dialog::backdrop{background:rgb(0 0 0/.35)}
+dialog form{display:grid;gap:12px}dialog h3{margin:0}.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.banner{background:var(--as);color:#7a5200;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:13px}:root.dark .banner{color:#f7d58a}
+.loading{opacity:.5;pointer-events:none}
+@media(max-width:1200px){.mid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mid .stat{grid-column:span 2}.bot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{position:fixed;z-index:20;left:0;top:0;width:250px;transform:translateX(-100%);transition:.2s;box-shadow:0 0 40px rgb(0 0 0/.2)}aside.on{transform:none}.menuBtn{display:inline-flex}.k4{grid-template-columns:repeat(2,minmax(0,1fr))}.search input{width:150px}}
+@media(max-width:600px){main{padding:16px}.k4,.mid{grid-template-columns:minmax(0,1fr)}.mid .stat{grid-column:auto}.at,.rg{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:26px}.top h1{width:100%;order:-1}.search{flex:1}.search input{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- Sign in -->
+<section class="login hide" id="login">
+ <form class="lcard" id="lform">
+  <a class="logo" href="index.html"><b>DG</b>Demo Garage</a>
+  <h1 id="lh">Staff sign in</h1>
+  <p id="lp">Sign in to see bookings, customers and enquiries.</p>
+  <label>Email<input id="lemail" type="email" autocomplete="email" required></label>
+  <label id="lpwWrap">Password<input id="lpw" type="password" autocomplete="current-password"></label>
+  <label id="lpw2Wrap" class="hide">Confirm password<input id="lpw2" type="password" autocomplete="new-password"></label>
+  <button class="btn p" type="submit" id="lbtn">Sign in</button>
+  <button class="btn" type="button" id="lmagic">Email me a sign-in link instead</button>
+  <p style="font-size:13px;text-align:center" id="lswitch">New here? <button class="btn link" type="button" id="ltoggle">Create an account</button></p>
+  <div class="msg" id="lmsg" role="status"></div>
+  <a href="index.html" class="btn link" style="justify-self:start">← Back to website</a>
+ </form>
+</section>
+
+<!-- App -->
+<div class="app hide" id="app">
+ <aside id="side">
+  <a class="logo" href="index.html"><b>DG</b>Demo Garage</a>
+  <button class="nav on" data-v="overview"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</button>
+  <button class="nav" data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings<span class="n" id="nB">0</span></button>
+  <button class="nav" data-v="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Customers<span class="n" id="nC">0</span></button>
+  <button class="nav" data-v="services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Services</button>
+  <button class="nav" data-v="enquiries"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/></svg>Enquiries<span class="n" id="nE">0</span></button>
+  <button class="nav hide" data-v="team" id="teamNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Team</button>
+  <div class="sec">General</div>
+  <a class="nav" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>View website</a>
+  <button class="nav" id="dark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 15A8 8 0 1 1 9 4a7 7 0 0 0 11 11z"/></svg>Dark mode<span class="tog"></span></button>
+  <button class="nav" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Sign out</button>
+ </aside>
+
+ <main id="main">
+  <div class="top">
+   <button class="btn menuBtn" id="menu" aria-label="Menu">☰</button>
+   <h1 id="title">Overview</h1>
+   <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Search reg, customer…" aria-label="Search"></div>
+   <select id="month" aria-label="Month"></select>
+   <button class="btn" id="export">Export</button>
+   <button class="btn p" id="newB">+ New booking</button>
+   <div class="avatar" id="av" title="">DG</div>
+  </div>
+  <div class="banner hide" id="banner"></div>
+
+  <!-- Overview -->
+  <section id="v-overview">
+   <div class="grid k4" id="kpis"></div>
+   <div class="grid mid">
+    <div class="card stat">
+     <div class="ch"><h2>Workshop</h2></div>
+     <div class="gauge"><svg viewBox="0 0 200 110" id="gsvg"></svg><div class="c"><b id="gval">0</b><small id="glbl">Jobs this month</small></div></div>
+     <div class="leg"><span><i></i>Completed</span><span><i class="l"></i>Still to do</span></div>
+     <div class="tip"><b>Tip</b><span id="tip">Keep booking statuses up to date so these numbers stay accurate.</span></div>
+     <button class="btn" data-go="bookings">Show all</button>
+    </div>
+    <div class="card">
+     <div class="ch"><h2>All time</h2><button class="btn link" data-go="bookings" style="font-size:12px;color:var(--ink);font-weight:500">Show all</button></div>
+     <div class="leg" id="atLeg"></div>
+     <div class="at">
+      <div class="nums" id="atNums"></div>
+      <svg viewBox="0 0 200 160" id="curve" aria-hidden="true"></svg>
+     </div>
+    </div>
+    <div class="card">
+     <div class="ch"><h2>Revenue growth</h2><button class="btn link" data-go="bookings" style="font-size:12px;color:var(--ink);font-weight:500">Show all</button></div>
+     <div class="rg">
+      <div><div class="ic" id="rgIc">↗</div><div class="big" id="rgPct">–</div><small style="color:var(--mute);font-size:11px" id="rgLbl">From last quarter</small></div>
+      <div class="bars" id="bars"></div>
+     </div>
+    </div>
+   </div>
+   <div class="grid bot">
+    <div class="card">
+     <div class="ch"><h2>Recent bookings</h2><button class="btn link" data-go="bookings" style="font-size:12px;color:var(--ink);font-weight:500">Show all</button></div>
+     <div class="wrapT"><table><thead><tr><th>Booking</th><th>Service</th><th>Reg</th><th>Date</th><th>Price</th><th>Status</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </div>
+    <div class="card">
+     <div class="ch"><h2>Customers by county</h2><button class="btn link" data-go="customers" style="font-size:12px;color:var(--ink);font-weight:500">Show all</button></div>
+     <div class="flags" id="flags"></div>
+     <div class="cty" id="cty"></div>
+    </div>
+   </div>
+  </section>
+
+  <!-- Bookings -->
+  <section id="v-bookings" class="hide card">
+   <div class="toolbar"><select id="fStatus" aria-label="Status"><option value="">All statuses</option><option>Booked</option><option>In workshop</option><option>Completed</option><option>Cancelled</option></select><span class="msg" id="bCount"></span></div>
+   <div class="wrapT"><table><thead><tr><th>Booking</th><th>Customer</th><th>Service</th><th>Reg</th><th>Date</th><th>Price</th><th>Status</th></tr></thead><tbody id="bRows"></tbody></table></div>
+  </section>
+
+  <!-- Customers -->
+  <section id="v-customers" class="hide card">
+   <div class="toolbar"><button class="btn p" id="newC">+ New customer</button><span class="msg" id="cCount"></span></div>
+   <div class="wrapT"><table><thead><tr><th>Name</th><th>Phone</th><th>Email</th><th>County</th><th>Bookings</th><th>Spent</th></tr></thead><tbody id="cRows"></tbody></table></div>
+  </section>
+
+  <!-- Services -->
+  <section id="v-services" class="hide card">
+   <div class="toolbar"><button class="btn p" id="newS">+ New service</button></div>
+   <div class="wrapT"><table><thead><tr><th>Service</th><th>Category</th><th>Price</th><th>Booked</th><th>Active</th></tr></thead><tbody id="sRows"></tbody></table></div>
+  </section>
+
+  <!-- Team -->
+  <section id="v-team" class="hide card">
+   <p class="msg" style="margin-top:0">Everyone with a dashboard login. Anyone can create an account from the sign-in page.</p>
+   <div class="wrapT"><table><thead><tr><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody id="tRows"></tbody></table></div>
+  </section>
+
+  <!-- Enquiries -->
+  <section id="v-enquiries" class="hide card">
+   <p class="msg" style="margin-top:0">Callback requests sent from the website's contact form.</p>
+   <div class="wrapT"><table><thead><tr><th>Received</th><th>Name</th><th>Phone</th><th>Reg</th><th>Message</th><th></th></tr></thead><tbody id="eRows"></tbody></table></div>
+  </section>
+ </main>
+</div>
+
+<dialog id="dlg"><form method="dialog" id="dform"></form></dialog>
+
+<script src="supabase.js"></script>
+<script>
+const SB_URL='https://vilagjyyouadrwndtbdk.supabase.co',SB_KEY='sb_publishable_U8IigT9n1cvzgotPVqbxBA_PIB3h43p';
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>'€'+Math.round(+n||0).toLocaleString('en-IE');
+const dfmt=d=>d?new Date(d+(d.length===10?'T12:00':'')).toLocaleDateString('en-IE',{day:'2-digit',month:'short'}):'';
+const ym=d=>String(d).slice(0,7);
+const COUNTIES=['Carlow','Cavan','Clare','Cork','Donegal','Dublin','Galway','Kerry','Kildare','Kilkenny','Laois','Leitrim','Limerick','Longford','Louth','Mayo','Meath','Monaghan','Offaly','Roscommon','Sligo','Tipperary','Waterford','Westmeath','Wexford','Wicklow'];
+const STATUSES=['Booked','In workshop','Completed','Cancelled'];
+const pill=s=>`<span class="pill ${esc(s).replace(' ','')}">${esc(s)}</span>`;
+let ME={},TEAM=[];let D={bookings:[],customers:[],services:[],enquiries:[]},view='overview';
+
+// theme
+if(localStorage.dgDark==='1')document.documentElement.classList.add('dark');
+$('dark').onclick=()=>{localStorage.dgDark=document.documentElement.classList.toggle('dark')?'1':'0'};
+
+// ---------- auth ----------
+function showLogin(msg,err){$('app').classList.add('hide');$('login').classList.remove('hide');if(msg!==undefined){$('lmsg').textContent=msg;$('lmsg').classList.toggle('err',!!err)}}
+let signup=false;
+function setMode(up){signup=up;$('lh').textContent=up?'Create an account':'Staff sign in';$('lp').textContent=up?'Set up your login for the garage dashboard.':'Sign in to see bookings, customers and enquiries.';
+ $('lpw2Wrap').classList.toggle('hide',!up);$('lmagic').classList.toggle('hide',up);$('lbtn').textContent=up?'Create account':'Sign in';
+ $('lpw').autocomplete=up?'new-password':'current-password';
+ $('lswitch').innerHTML=up?'Already have an account? <button class="btn link" type="button" id="ltoggle">Sign in</button>':'New here? <button class="btn link" type="button" id="ltoggle">Create an account</button>';
+ $('ltoggle').onclick=()=>setMode(!signup);$('lmsg').textContent='';$('lmsg').classList.remove('err')}
+$('ltoggle').onclick=()=>setMode(true);
+if(location.hash==='#signup')setMode(true);
+$('lform').addEventListener('submit',async e=>{e.preventDefault();
+ const email=$('lemail').value.trim(),pw=$('lpw').value;
+ if(signup){
+  const bad=m=>{$('lmsg').textContent=m;$('lmsg').classList.add('err')};
+  if(!$('lemail').checkValidity()||!email)return bad('Enter a valid email address.');
+  if(pw.length<8)return bad('Use a password of at least 8 characters.');
+  if(pw!==$('lpw2').value)return bad('The two passwords don\u2019t match.');
+  $('lbtn').disabled=true;$('lmsg').textContent='Creating your account…';$('lmsg').classList.remove('err');
+  const {data,error}=await sb.auth.signUp({email,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});$('lbtn').disabled=false;
+  if(error)return bad(/already registered/i.test(error.message)?'That email already has an account. Sign in instead.':error.message);
+  if(!data.session){setMode(false);$('lemail').value=email;$('lmsg').textContent='Account created. Check your inbox for a confirmation email, then sign in.'}
+  return}
+ if(!pw){$('lmsg').textContent='Enter your password, or use the email link.';$('lmsg').classList.add('err');return}
+ $('lbtn').disabled=true;$('lmsg').textContent='Signing in…';$('lmsg').classList.remove('err');
+ const {error}=await sb.auth.signInWithPassword({email,password:pw});$('lbtn').disabled=false;
+ if(error){$('lmsg').textContent=error.message==='Invalid login credentials'?'That email and password don\u2019t match. Try the email link instead.':error.message;$('lmsg').classList.add('err')}
+});
+$('lmagic').onclick=async()=>{const email=$('lemail').value.trim();
+ if(!$('lemail').checkValidity()||!email){$('lmsg').textContent='Enter your email first.';$('lmsg').classList.add('err');return}
+ $('lmagic').disabled=true;const {error}=await sb.auth.signInWithOtp({email,options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});$('lmagic').disabled=false;
+ $('lmsg').classList.toggle('err',!!error);$('lmsg').textContent=error?(/not found|signups not allowed/i.test(error.message)?'No staff account uses that email.':error.message):'Check your inbox for a sign-in link.';
+};
+$('logout').onclick=async()=>{await sb.auth.signOut();showLogin('You\u2019ve signed out.')};
+
+let started=false;
+sb.auth.onAuthStateChange((ev,session)=>{
+ if(!session){showLogin();started=false;return}
+ if(!started){started=true;setTimeout(()=>boot(session),0)}
+});
+
+async function boot(session){
+ const email=session.user.email||'';
+ await sb.rpc('claim_garage_access');
+ const {data:staff}=await sb.from('garage_staff').select('role').eq('user_id',session.user.id).maybeSingle();
+ if(!staff){await sb.auth.signOut();showLogin('You\u2019re signed in as '+email+', but the dashboard couldn\u2019t load your access. Please try again.',true);return}
+ $('login').classList.add('hide');$('app').classList.remove('hide');
+ ME={id:session.user.id,role:staff.role};$('teamNav').classList.toggle('hide',staff.role!=='owner');
+ $('av').textContent=(email[0]||'D').toUpperCase();$('av').title=email+' ('+staff.role+')';
+ await load();
+}
+
+// ---------- data ----------
+async function load(){
+ $('main').classList.add('loading');
+ const [b,c,s,e]=await Promise.all([
+  sb.from('garage_bookings').select('*').order('booking_date',{ascending:false}).limit(5000),
+  sb.from('garage_customers').select('*').order('name').limit(5000),
+  sb.from('garage_services').select('*').order('category').order('name'),
+  sb.from('garage_enquiries').select('*').order('created_at',{ascending:false}).limit(500)]);
+ $('main').classList.remove('loading');
+ const err=[b,c,s,e].find(r=>r.error);
+ if(err){$('banner').textContent='Couldn\u2019t load some data: '+err.error.message;$('banner').classList.remove('hide')}else $('banner').classList.add('hide');
+ D={bookings:(b.data||[]).sort((x,y)=>x.booking_date<y.booking_date?1:x.booking_date>y.booking_date?-1:y.ref-x.ref),customers:c.data||[],services:s.data||[],enquiries:e.data||[]};
+ D.cById=Object.fromEntries(D.customers.map(x=>[x.id,x]));
+ const hasSample=[...D.bookings,...D.customers,...D.services].some(x=>x.sample);
+ if(hasSample&&!err){$('banner').innerHTML='This dashboard is showing <b>sample data</b>. Your real bookings, customers and services will appear alongside it as you add them. <button class="btn link" id="clrSample">Remove sample data</button>';$('banner').classList.remove('hide');$('clrSample').onclick=clearSample}
+ buildMonths();render();
+}
+async function clearSample(){
+ if(!confirm('Remove all sample bookings, customers and services? Your own records are kept.'))return;
+ await sb.from('garage_bookings').delete().eq('sample',true);
+ await sb.from('garage_customers').delete().eq('sample',true);
+ await sb.from('garage_services').delete().eq('sample',true);
+ load();
+}
+function buildMonths(){
+ const cur=$('month').value,now=new Date(),opts=[];
+ for(let i=0;i<12;i++){const d=new Date(now.getFullYear(),now.getMonth()-i,1);opts.push([d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),d.toLocaleDateString('en-IE',{month:'long',year:'numeric'})])}
+ $('month').innerHTML=opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+ if(cur)$('month').value=cur;
+}
+$('month').onchange=()=>render();
+$('q').oninput=()=>{if(view==='overview')go('bookings');else render()};
+
+// ---------- views ----------
+function go(v){view=v;document.querySelectorAll('aside .nav[data-v]').forEach(n=>n.classList.toggle('on',n.dataset.v===v));
+ ['overview','bookings','customers','services','enquiries','team'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+ $('title').textContent={overview:'Overview',bookings:'Bookings',customers:'Customers',services:'Services',enquiries:'Enquiries',team:'Team'}[v];
+ $('side').classList.remove('on');render()}
+document.querySelectorAll('aside .nav[data-v]').forEach(n=>n.onclick=()=>go(n.dataset.v));
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+$('menu').onclick=()=>$('side').classList.toggle('on');
+
+const prevYm=m=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const matchQ=(b)=>{const q=$('q').value.trim().toLowerCase();if(!q)return true;const c=D.cById[b.customer_id];return [b.reg,b.service,b.status,c?.name,'#'+b.ref].some(x=>String(x||'').toLowerCase().includes(q))};
+function delta(a,b){if(!b)return a?`<span>new</span>`:'<span>0%</span>';const p=(a-b)/b*100;return `<span class="${p<0?'dn':''}">${Math.abs(p).toFixed(1)}%</span>`}
+
+function render(){
+ $('nB').textContent=D.bookings.filter(b=>b.status==='Booked'||b.status==='In workshop').length;
+ $('nC').textContent=D.customers.length;
+ $('nE').textContent=D.enquiries.filter(e=>!e.handled).length;
+ ({overview:rOverview,bookings:rBookings,customers:rCustomers,services:rServices,enquiries:rEnquiries,team:rTeam})[view]();
+}
+function rOverview(){
+ const m=$('month').value,pm=prevYm(m),B=D.bookings;
+ const done=B.filter(b=>b.status==='Completed');
+ const revM=done.filter(b=>ym(b.booking_date)===m).reduce((a,b)=>a+ +b.price,0),revP=done.filter(b=>ym(b.booking_date)===pm).reduce((a,b)=>a+ +b.price,0);
+ const custM=D.customers.filter(c=>ym(c.created_at)<=m).length,custP=D.customers.filter(c=>ym(c.created_at)<=pm).length;
+ const bkM=B.filter(b=>ym(b.booking_date)===m&&b.status!=='Cancelled').length,bkP=B.filter(b=>ym(b.booking_date)===pm&&b.status!=='Cancelled').length;
+ const sv=D.services.filter(s=>s.active).length;
+ const label=$('month').selectedOptions[0]?.text.split(' ')[0]||'';
+ $('kpis').innerHTML=[['Revenue',eur(revM),delta(revM,revP),'Completed jobs in '+label],['Total customers',custM.toLocaleString('en-IE'),delta(custM,custP),'from last month'],['Bookings',bkM,delta(bkM,bkP),'from last month'],['Active services',sv,'','on your price list']]
+  .map(([t,v,d,s])=>`<div class="card kpi"><div class="ch"><h2>${t}</h2><span class="i">i</span></div><div class="row"><b>${v}</b><div class="delta">${d}${d?'<br>':''}${s}</div></div></div>`).join('');
+ // gauge
+ const mB=B.filter(b=>ym(b.booking_date)===m&&b.status!=='Cancelled'),mDone=mB.filter(b=>b.status==='Completed').length,tot=mB.length,frac=tot?mDone/tot:0;
+ const arc=(f,c,w)=>{const a0=Math.PI,a1=Math.PI*(1-f),r=80,x0=100+r*Math.cos(a0),y0=100-r*Math.sin(a0),x1=100+r*Math.cos(a1),y1=100-r*Math.sin(a1);return f<=0?'':`<path d="M${x0} ${y0} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="butt"/>`};
+ $('gsvg').innerHTML=arc(1,'var(--gl)',26)+arc(frac,'var(--gd)',26)+[...Array(31)].map((_,i)=>{const a=Math.PI*(1-i/30);return `<line x1="${100+60*Math.cos(a)}" y1="${100-60*Math.sin(a)}" x2="${100+56*Math.cos(a)}" y2="${100-56*Math.sin(a)}" stroke="var(--mute)" stroke-width="1" opacity=".5"/>`}).join('');
+ $('gval').textContent=tot;$('glbl').textContent=tot?`${Math.round(frac*100)}% completed`:'No jobs this month';
+ const open=B.filter(b=>b.status==='Booked'&&b.booking_date<new Date().toISOString().slice(0,10)).length;
+ $('tip').textContent=open?`${open} past booking${open>1?'s are':' is'} still marked Booked. Update ${open>1?'them':'it'} so revenue counts correctly.`:'Keep booking statuses up to date so these numbers stay accurate.';
+ // all time
+ const allRev=done.reduce((a,b)=>a+ +b.price,0),pipe=B.filter(b=>b.status==='Booked'||b.status==='In workshop').reduce((a,b)=>a+ +b.price,0);
+ const nonCanc=B.filter(b=>b.status!=='Cancelled').length,canc=B.length?B.filter(b=>b.status==='Cancelled').length/B.length*100:0;
+ $('atLeg').innerHTML=`<span><i></i>${eur(allRev)} Earned</span><span><i class="l"></i>${eur(pipe)} Booked in</span>`;
+ $('atNums').innerHTML=`<div><b>${D.customers.length}</b><small>Customers</small></div><div><b>${nonCanc}</b><small>Jobs</small></div><div><b>${eur(done.length?allRev/done.length:0)}</b><small>Average job</small></div><div><b>${canc.toFixed(1)}%</b><small>Cancelled</small></div>`;
+ // cumulative curve
+ const sorted=done.slice().sort((a,b)=>a.booking_date<b.booking_date?-1:1);let acc=0;const pts=sorted.map(b=>acc+=+b.price);
+ const path=(arr,max)=>arr.length?arr.map((v,i)=>`${i?'L':'M'}${(10+180*i/Math.max(1,arr.length-1)).toFixed(1)} ${(150-130*v/max).toFixed(1)}`).join(' '):'';
+ const max=Math.max(1,acc+pipe),cnt=[];let k=0;sorted.forEach(()=>cnt.push(++k));
+ $('curve').innerHTML=`<line x1="150" y1="10" x2="150" y2="150" stroke="var(--gl)" stroke-width="10" opacity=".35"/><path d="${path(pts,max)}" stroke="var(--gd)" stroke-width="3" fill="none"/><path d="${path(cnt.map(c=>c/Math.max(1,k)*acc*.8),max)}" stroke="var(--gl)" stroke-width="3" fill="none" stroke-dasharray="6 5"/>`;
+ // revenue bars (6 months ending selected)
+ const months=[];let cm=m;for(let i=0;i<6;i++){months.unshift(cm);cm=prevYm(cm)}
+ const rev=months.map(x=>done.filter(b=>ym(b.booking_date)===x).reduce((a,b)=>a+ +b.price,0)),rmax=Math.max(1,...rev);
+ $('bars').innerHTML=rev.map((v,i)=>`<div title="${months[i]}: ${eur(v)}"><i class="${v===rmax?'max':''}" style="height:${Math.max(4,v/rmax*100)}%">${v===rmax?`<em>${eur(v)}</em>`:''}</i><small>${new Date(months[i]+'-15').toLocaleDateString('en-IE',{month:'short'})}</small></div>`).join('');
+ const q1=rev.slice(3).reduce((a,b)=>a+b,0),q0=rev.slice(0,3).reduce((a,b)=>a+b,0);
+ $('rgIc').textContent=q1>=q0?'↗':'↘';$('rgIc').style.background=q1>=q0?'var(--g)':'var(--red)';$('rgPct').textContent=q0?(q1>=q0?'+':'')+Math.round((q1-q0)/q0*100)+'%':'–';$('rgLbl').textContent='Last 3 months vs the 3 before';
+ // recent
+ const rec=B.filter(b=>ym(b.booking_date)<=m).slice(0,6);
+ $('recent').innerHTML=rec.length?rec.map(rowB).join(''):'<tr><td colspan="6" class="empty">No bookings yet</td></tr>';
+ // counties
+ const by={};D.customers.forEach(c=>by[c.county]=(by[c.county]||0)+1);const arr=Object.entries(by).sort((a,b)=>b[1]-a[1]),cmax=Math.max(1,...arr.map(x=>x[1])),n=D.customers.length||1;
+ $('flags').innerHTML=arr.slice(0,3).map(([c,v])=>`<span>${esc(c)} <b>${(v/n*100).toFixed(1)}%</b></span>`).join('')+(arr.length>3?`<span>Others <b>${(arr.slice(3).reduce((a,x)=>a+x[1],0)/n*100).toFixed(1)}%</b></span>`:'');
+ $('cty').innerHTML=arr.slice(0,8).map(([c,v])=>`<div><span>${esc(c)}</span><span class="b"><i style="width:${v/cmax*100}%"></i></span><span>${v}</span></div>`).join('')||'<p class="empty">No customers yet</p>';
+}
+const rowB=b=>`<tr class="click" data-b="${b.id}"><td class="s">#${b.ref}</td><td class="s">${esc(b.service)}</td><td>${esc(b.reg)}</td><td>${dfmt(b.booking_date)}</td><td>${eur(b.price)}</td><td>${pill(b.status)}</td></tr>`;
+function rBookings(){
+ const f=$('fStatus').value,rows=D.bookings.filter(b=>(!f||b.status===f)&&matchQ(b));
+ $('bCount').textContent=rows.length+' booking'+(rows.length===1?'':'s');
+ $('bRows').innerHTML=rows.length?rows.slice(0,300).map(b=>`<tr class="click" data-b="${b.id}"><td class="s">#${b.ref}</td><td class="s">${esc(D.cById[b.customer_id]?.name||'—')}</td><td>${esc(b.service)}</td><td>${esc(b.reg)}</td><td>${dfmt(b.booking_date)}</td><td>${eur(b.price)}</td><td>${pill(b.status)}</td></tr>`).join(''):'<tr><td colspan="7" class="empty">No bookings match</td></tr>';
+}
+$('fStatus').onchange=()=>render();
+function rCustomers(){
+ const q=$('q').value.trim().toLowerCase(),stats={};D.bookings.forEach(b=>{const s=stats[b.customer_id]||(stats[b.customer_id]={n:0,v:0});s.n++;if(b.status==='Completed')s.v+= +b.price});
+ const rows=D.customers.filter(c=>!q||[c.name,c.phone,c.email,c.county].some(x=>String(x).toLowerCase().includes(q)));
+ $('cCount').textContent=rows.length+' customer'+(rows.length===1?'':'s');
+ $('cRows').innerHTML=rows.length?rows.map(c=>`<tr class="click" data-c="${c.id}"><td class="s">${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.email)}</td><td>${esc(c.county)}</td><td>${stats[c.id]?.n||0}</td><td>${eur(stats[c.id]?.v)}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No customers yet</td></tr>';
+}
+function rServices(){
+ const cnt={};D.bookings.forEach(b=>cnt[b.service]=(cnt[b.service]||0)+1);
+ $('sRows').innerHTML=D.services.length?D.services.map(s=>`<tr class="click" data-s="${s.id}"><td class="s">${esc(s.name)}</td><td>${esc(s.category)}</td><td>${eur(s.price)}</td><td>${cnt[s.name]||0}</td><td>${s.active?pill('Completed').replace('>Completed<','>Active<'):'Hidden'}</td></tr>`).join(''):'<tr><td colspan="5" class="empty">No services yet</td></tr>';
+}
+async function rTeam(){
+ const {data,error}=await sb.from('garage_staff').select('*').order('created_at');TEAM=data||[];
+ $('tRows').innerHTML=error?`<tr><td colspan="4" class="empty">${esc(error.message)}</td></tr>`:TEAM.map(t=>`<tr><td class="s">${esc(t.email||'—')}${t.user_id===ME.id?' (you)':''}</td><td>${t.user_id===ME.id?esc(t.role):`<select data-role="${t.user_id}">${opt([['staff','Staff'],['owner','Owner']],t.role)}</select>`}</td><td>${new Date(t.created_at).toLocaleDateString('en-IE')}</td><td>${t.user_id===ME.id?'':`<button class="btn" data-rm="${t.user_id}" style="min-height:30px;font-size:12px;color:var(--red)">Remove</button>`}</td></tr>`).join('');
+}
+document.addEventListener('change',async e=>{const r=e.target.closest('[data-role]');if(!r)return;const {error}=await sb.from('garage_staff').update({role:r.value}).eq('user_id',r.dataset.role);if(error)alert(error.message);rTeam()});
+function rEnquiries(){
+ $('eRows').innerHTML=D.enquiries.length?D.enquiries.map(e=>`<tr><td>${new Date(e.created_at).toLocaleString('en-IE',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td class="s">${esc(e.name)}</td><td><a href="tel:${esc(e.phone.replace(/[^\d+]/g,''))}">${esc(e.phone)}</a></td><td>${esc(e.reg)}</td><td style="max-width:320px;white-space:normal">${esc(e.message)}</td><td>${e.handled?'<span class="pill Completed">Called back</span>':`<button class="btn" data-h="${e.id}" style="min-height:30px;font-size:12px">Mark called</button>`}</td></tr>`).join(''):'<tr><td colspan="6" class="empty">No enquiries yet</td></tr>';
+}
+document.addEventListener('click',async e=>{
+ const rm=e.target.closest('[data-rm]');if(rm){if(!confirm('Remove this person\u2019s access? Because anyone can create an account, they could sign up again.'))return;const {error}=await sb.from('garage_staff').delete().eq('user_id',rm.dataset.rm);if(error)alert(error.message);return rTeam()}
+ const h=e.target.closest('[data-h]');if(h){h.disabled=true;const {error}=await sb.from('garage_enquiries').update({handled:true}).eq('id',h.dataset.h);if(error)alert(error.message);return load()}
+ const b=e.target.closest('[data-b]');if(b)return editBooking(D.bookings.find(x=>x.id===b.dataset.b));
+ const c=e.target.closest('[data-c]');if(c)return editCustomer(D.customers.find(x=>x.id===c.dataset.c));
+ const s=e.target.closest('[data-s]');if(s)return editService(D.services.find(x=>x.id===s.dataset.s));
+});
+
+// ---------- dialogs ----------
+const opt=(arr,sel)=>arr.map(v=>{const [val,l]=Array.isArray(v)?v:[v,v];return `<option value="${esc(val)}"${val===sel?' selected':''}>${esc(l)}</option>`}).join('');
+function dialog(html,onSave,onDelete){
+ const f=$('dform');f.innerHTML=html+`<div class="msg err" id="dmsg"></div><div class="acts">${onDelete?'<button class="btn" value="del" id="ddel" style="margin-right:auto;color:var(--red)">Delete</button>':''}<button class="btn" value="cancel" formnovalidate>Cancel</button><button class="btn p" value="ok" id="dok">Save</button></div>`;
+ f.onsubmit=async ev=>{const v=ev.submitter?.value;if(v==='cancel')return;ev.preventDefault();
+  if(v==='del'){if(!confirm('Delete this record?'))return}
+  else if(!f.reportValidity())return;
+  const {error}=await(v==='del'?onDelete():onSave(new FormData(f)));
+  if(error){$('dmsg').textContent=error.message;return}$('dlg').close();load()};
+ $('dlg').showModal();
+}
+function editBooking(b){b=b||{};const isNew=!b.id;
+ dialog(`<h3>${isNew?'New booking':'Booking #'+b.ref}</h3>
+ <label>Customer<select name="customer_id"><option value="">— Walk-in —</option>${opt(D.customers.map(c=>[c.id,c.name]),b.customer_id)}</select></label>
+ <div class="f2"><label>Registration<input name="reg" value="${esc(b.reg||'')}" placeholder="241-D-12345" style="text-transform:uppercase" maxlength="20"></label><label>Date<input name="booking_date" type="date" required value="${esc(b.booking_date||new Date().toISOString().slice(0,10))}"></label></div>
+ <label>Service<select name="service" id="dsvc" required>${opt([...new Set([...D.services.filter(s=>s.active).map(s=>s.name),...(b.service?[b.service]:[])])],b.service)}</select></label>
+ <div class="f2"><label>Price (€)<input name="price" id="dprice" type="number" min="0" step="0.01" required value="${esc(b.price??D.services.find(s=>s.active)?.price??0)}"></label><label>Status<select name="status">${opt(STATUSES,b.status||'Booked')}</select></label></div>`,
+ fd=>{const svc=D.services.find(s=>s.name===fd.get('service'));const row={customer_id:fd.get('customer_id')||null,reg:fd.get('reg').trim().toUpperCase(),booking_date:fd.get('booking_date'),service:fd.get('service'),category:svc?.category||b.category||'Workshop',price:+fd.get('price'),status:fd.get('status')};
+  return isNew?sb.from('garage_bookings').insert(row):sb.from('garage_bookings').update(row).eq('id',b.id)},
+ isNew?null:()=>sb.from('garage_bookings').delete().eq('id',b.id));
+ $('dsvc').onchange=()=>{const s=D.services.find(x=>x.name===$('dsvc').value);if(s)$('dprice').value=s.price};
+}
+function editCustomer(c){c=c||{};const isNew=!c.id;
+ dialog(`<h3>${isNew?'New customer':esc(c.name)}</h3><label>Name<input name="name" required maxlength="200" value="${esc(c.name||'')}"></label>
+ <div class="f2"><label>Phone<input name="phone" type="tel" value="${esc(c.phone||'')}"></label><label>County<select name="county">${opt(COUNTIES,c.county||'Dublin')}</select></label></div>
+ <label>Email<input name="email" type="email" value="${esc(c.email||'')}"></label>`,
+ fd=>{const row={name:fd.get('name').trim(),phone:fd.get('phone').trim(),email:fd.get('email').trim(),county:fd.get('county')};return isNew?sb.from('garage_customers').insert(row):sb.from('garage_customers').update(row).eq('id',c.id)},
+ isNew?null:()=>sb.from('garage_customers').delete().eq('id',c.id));
+}
+function editService(s){s=s||{};const isNew=!s.id;
+ dialog(`<h3>${isNew?'New service':esc(s.name)}</h3><label>Name<input name="name" required value="${esc(s.name||'')}"></label>
+ <div class="f2"><label>Category<select name="category">${opt(['Workshop','Tyres','Diagnostics','NCT'],s.category||'Workshop')}</select></label><label>Price (€)<input name="price" type="number" min="0" step="0.01" required value="${esc(s.price??'')}"></label></div>
+ <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="active" style="min-height:0" ${s.active!==false?'checked':''}> Show on price list</label>`,
+ fd=>{const row={name:fd.get('name').trim(),category:fd.get('category'),price:+fd.get('price'),active:fd.get('active')==='on'};return isNew?sb.from('garage_services').insert(row):sb.from('garage_services').update(row).eq('id',s.id)},
+ isNew?null:()=>sb.from('garage_services').delete().eq('id',s.id));
+}
+$('newB').onclick=()=>editBooking();$('newC').onclick=()=>editCustomer();$('newS').onclick=()=>editService();
+
+// export CSV of current view
+$('export').onclick=()=>{
+ const m=$('month').value;let rows,name;
+ if(view==='customers'){rows=[['Name','Phone','Email','County'],...D.customers.map(c=>[c.name,c.phone,c.email,c.county])];name='customers'}
+ else if(view==='services'){rows=[['Service','Category','Price','Active'],...D.services.map(s=>[s.name,s.category,s.price,s.active])];name='services'}
+ else if(view==='enquiries'){rows=[['Received','Name','Phone','Reg','Message','Called back'],...D.enquiries.map(e=>[e.created_at,e.name,e.phone,e.reg,e.message,e.handled])];name='enquiries'}
+ else{const bs=view==='overview'?D.bookings.filter(b=>ym(b.booking_date)===m):D.bookings.filter(matchQ);rows=[['Booking','Customer','Service','Category','Reg','Date','Price','Status'],...bs.map(b=>['#'+b.ref,D.cById[b.customer_id]?.name||'',b.service,b.category,b.reg,b.booking_date,b.price,b.status])];name='bookings'+(view==='overview'?'-'+m:'')}
+ const csv=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`demo-garage-${name}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+</script>
+</body>
+</html>

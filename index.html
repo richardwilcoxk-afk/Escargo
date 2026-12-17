@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo Garage</title>
+<meta name="claude:search" content="A complete website for a car garage offering servicing, repairs, testing and tyres. Visitors type an Irish registration into a white Irish-style number plate to get an instant quote, then browse services, how booking works, tyres and contact details. Clean white layout with bright green accents, like a modern auto-repair booking site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1210);--card:light-dark(#fff,#151c19);--ink:light-dark(#111614,#eef3f0);--mute:light-dark(#5b6560,#9aa7a1);--line:light-dark(#e6eae8,#25302b);--g:#22c55e;--gd:#16a34a;--gs:light-dark(#e9f9ef,#123222);--blue:#0b4ea2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select,textarea{font:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;cursor:pointer}
+.btn.p{background:linear-gradient(180deg,var(--g),var(--gd));color:#fff;border:0}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+section{padding:80px 0}
+.sec-h{max-width:640px;margin-bottom:36px}.sec-h h2{font-size:clamp(30px,4vw,44px)}.sec-h p{color:var(--mute);margin:12px 0 0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:24px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px "Plus Jakarta Sans",sans-serif}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:linear-gradient(180deg,var(--g),var(--gd));color:#fff;font-size:15px}
+.links{display:flex;gap:28px;margin:0 auto;font-size:14px;font-weight:500;color:var(--mute)}.links a:hover{color:var(--ink)}
+.right{display:flex;align-items:center;gap:12px;font-size:13px}
+.open{display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;background:var(--gs);color:var(--gd);font-weight:600;border:1px solid color-mix(in srgb,var(--g) 30%,transparent)}
+.open::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g)}
+.open.closed{background:light-dark(#fdecec,#3a1616);color:#c0392b;border-color:transparent}.open.closed::before{background:#e74c3c}
+.tel{color:var(--mute)}
+.menu{display:none}
+@media(max-width:1020px){.links,.tel{display:none}.menu{display:inline-flex}.nav{justify-content:space-between}}
+@media(max-width:560px){.open,.signin{display:none}}
+.drawer{display:none;flex-direction:column;padding:8px 20px 16px;border-top:1px solid var(--line)}.drawer a{padding:12px 0;font-weight:500}
+.drawer.on{display:flex}
+</style>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#top"><b>DG</b>Demo Garage</a>
+  <nav class="links"><a href="#services">Services ▾</a><a href="#nct">NCT Date Check</a><a href="#tyres">Tyres</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <div class="right">
+   <span class="open" id="open">Open Now</span>
+   <a class="tel" href="tel:+35312345678">📞︎ 01 234 5678</a>
+   <a class="btn signin" id="signin" href="dashboard.html">Sign In</a>
+
+   <button class="btn menu" type="button" id="menu" aria-label="Menu">☰</button>
+  </div>
+ </div>
+ <nav class="drawer" id="drawer"><a href="#services">Services</a><a href="#nct">NCT Date Check</a><a href="#tyres">Tyres</a><a href="#about">About</a><a href="#contact">Contact</a><a href="dashboard.html">Staff sign in</a></nav>
+</header>
+
+<style>
+.hero{padding:72px 0 40px;background:radial-gradient(900px 400px at 80% 10%,var(--gs),transparent 70%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,80px);line-height:1.02}.hero h1 span{display:block;color:var(--g)}
+.lead{font-size:18px;color:var(--mute);max-width:470px;margin:24px 0 32px}
+.stats{display:flex;gap:40px;flex-wrap:wrap}
+.stats div{border-left:3px solid var(--g);padding-left:16px}
+.stats b{display:block;font:800 34px "Plus Jakarta Sans",sans-serif}
+.stats small{font-size:12px;color:var(--mute);letter-spacing:.06em}
+.member{display:inline-flex;align-items:center;gap:14px;margin-top:36px;padding:14px 18px;border-radius:14px;background:light-dark(#eef1f0,#18211d);font-size:12px;color:var(--mute)}
+.member span{background:var(--card);border:1px solid var(--line);padding:7px 20px;border-radius:9px;color:var(--ink);font-weight:500}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 20px 50px -20px rgba(0,0,0,.15)}
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:8px;flex-wrap:wrap}
+.qtop h3{font:600 13px Inter;color:var(--mute);letter-spacing:.06em}
+.pill{font-size:12px;font-weight:600;color:var(--gd);background:var(--gs);padding:6px 12px;border-radius:99px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:5px;background:light-dark(#f1f3f2,#1c2521);border-radius:14px;margin-bottom:20px}
+.tabs button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--mute);font-weight:600;font-size:14px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--g);color:#fff}
+/* Irish plate */
+.plate{display:flex;align-items:stretch;height:84px;border:3px solid #111;border-radius:10px;background:#fff;overflow:hidden;box-shadow:inset 0 0 0 2px #fff,0 2px 0 rgba(0,0,0,.08)}
+.eu{flex:none;width:58px;background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font:700 14px Inter}
+.pmain{flex:1;display:flex;flex-direction:column;justify-content:center;padding:4px 12px 6px}
+.county{font:600 11px Inter;color:#222;text-align:center;letter-spacing:.04em;height:14px}
+.plate input{width:100%;border:0;background:none;outline:none;text-align:center;font:600 40px/1 "Barlow Semi Condensed",Arial Narrow,sans-serif;letter-spacing:.06em;color:#111;text-transform:uppercase;padding:0}
+.plate input::placeholder{color:#9aa0a6}
+.plate:focus-within{border-color:var(--gd);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 30%,transparent)}
+.err{min-height:20px;font-size:13px;color:#d0342c;margin:6px 2px}
+.go{width:100%;min-height:58px;font-size:16px;border-radius:14px}
+.fine{text-align:center;font-size:13px;color:var(--mute);margin:16px 0 0}
+.res{display:none;margin-top:16px}.res.on{display:block}
+.res p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.opt b{font-weight:600;font-size:15px}.opt small{display:block;color:var(--mute);font-size:13px}
+.opt button{min-height:40px;padding:0 14px;font-size:14px}
+.opt button.added{background:var(--gs);color:var(--gd);border-color:transparent}
+@media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);gap:40px}}
+</style>
+<section class="hero" id="top">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Expert Car Care, <span>Made Simple.</span></h1>
+   <p class="lead">Book your NCT prep, service, or repair in under 60 seconds. Transparent pricing, certified technicians, and a 12-month guarantee on all work.</p>
+   <div class="stats"><div><b>40+</b><small>YEARS EXPERIENCE</small></div><div><b>4.9★</b><small>CUSTOMER RATING</small></div></div>
+   <div class="member">MEMBER OF <span>Demo Network</span></div>
+  </div>
+  <form class="quote" id="qform" novalidate>
+   <div class="qtop"><h3>INSTANT QUOTE</h3><span class="pill">✓ No upfront payment</span></div>
+   <div class="tabs" role="tablist">
+    <button type="button" role="tab" aria-selected="true" data-t="w">Workshop Services</button>
+    <button type="button" role="tab" aria-selected="false" data-t="t">Tyres</button>
+   </div>
+   <label class="plate" for="reg">
+    <span class="eu" aria-hidden="true">
+     <svg width="26" height="26" viewBox="-13 -13 26 26"><g fill="#ffd400" id="stars"></g></svg>IRL
+    </span>
+    <span class="pmain"><span class="county" id="county"></span>
+     <input id="reg" name="reg" placeholder="ENTER REG" autocomplete="off" spellcheck="false" maxlength="14" aria-label="Irish vehicle registration, for example 241-D-12345">
+    </span>
+   </label>
+   <div class="err" id="err" role="alert"></div>
+   <button class="btn p go" type="submit">Get Instant Quote →</button>
+   <div class="res" id="res"></div>
+   <p class="fine">Finance available • Transparent pricing • Book in 60 seconds</p>
+  </form>
+ </div>
+</section>
+
+<style>
+.trust{padding:0 0 24px}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 28px}
+.tgrid div{display:flex;align-items:center;gap:14px}
+.ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:var(--gs);color:var(--gd)}
+.tgrid b{display:block;font-size:14px;font-weight:600}.tgrid small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="trust"><div class="wrap"><div class="tgrid" id="trust"></div></div></div>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.svc:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.25)}
+.svc h3{font-size:20px}.svc p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.svc .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.svc .from{font-size:13px;color:var(--mute)}.svc .from b{font:800 22px "Plus Jakarta Sans";color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+@media(max-width:900px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="services">
+ <div class="wrap">
+  <div class="sec-h"><h2>Everything your car needs, under one roof</h2><p>Fixed, upfront prices on our most-booked jobs. Pick a service and add it to your booking.</p></div>
+  <div class="sgrid" id="sgrid"></div>
+  <p class="note">Sample prices for illustration — final price confirmed for your vehicle before any work begins.</p>
+ </div>
+</section>
+
+<style>
+.how{background:#0f1a15;color:#eef3f0}
+.how .sec-h p{color:#a9b8b0}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;counter-reset:s}
+.steps div{padding:26px;border-radius:18px;background:#16241d;border:1px solid #23362c}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;margin-bottom:16px}
+.steps h3{font-size:18px;margin-bottom:8px}.steps p{margin:0;color:#a9b8b0;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="how">
+ <div class="wrap">
+  <div class="sec-h"><h2>Booked in four simple steps</h2><p>No phone tag, no surprises on the bill.</p></div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<style>
+.nct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.nbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+.nbox label{font-weight:600;font-size:14px;display:block;margin-bottom:8px}
+.nrow{display:flex;gap:10px;flex-wrap:wrap}
+.nrow input{flex:1;min-width:160px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:16px}
+.nout{margin-top:18px;padding:16px;border-radius:14px;background:var(--gs);display:none}.nout.on{display:block}
+.nout b{font:800 22px "Plus Jakarta Sans";display:block}
+.nct ul{padding:0;margin:20px 0 0;list-style:none;display:grid;gap:10px}
+.nct li{display:flex;gap:10px}.nct li::before{content:"✓";color:var(--g);font-weight:700}
+@media(max-width:900px){.nct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="nct">
+ <div class="wrap nct">
+  <div class="sec-h" style="margin:0"><h2>When is your NCT due?</h2><p>Enter the year your car was first registered and we'll show the usual testing schedule. Book a pre-NCT check with us so you pass first time.</p>
+   <ul><li>Pre-NCT inspection of lights, brakes, tyres and emissions</li><li>Fix any faults before test day</li><li>Free re-check if anything is flagged</li></ul></div>
+  <div class="nbox">
+   <label for="year">Year of first registration</label>
+   <div class="nrow"><input id="year" type="number" inputmode="numeric" min="1980" max="2026" placeholder="e.g. 2019"><button class="btn p" type="button" id="ncheck">Check</button></div>
+   <div class="nout" id="nout" aria-live="polite"></div>
+   <p class="note">General guide only: cars are tested from year 4, every 2 years to year 10, then yearly. Confirm your exact date with the NCTS.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.tyres{background:var(--card);border-block:1px solid var(--line)}
+.tgrid2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tier{border:1px solid var(--line);border-radius:18px;padding:26px;background:var(--bg)}
+.tier.best{border:2px solid var(--g);position:relative}
+.tier.best::after{content:"Most popular";position:absolute;top:-12px;left:22px;background:var(--g);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.tier h3{font-size:20px}.tier p{color:var(--mute);font-size:15px;margin:8px 0 14px}
+.bar{height:8px;border-radius:99px;background:var(--line);margin:4px 0 12px}.bar i{display:block;height:100%;border-radius:inherit;background:var(--g)}
+.tier small{font-size:13px;color:var(--mute)}
+@media(max-width:900px){.tgrid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="tyres" id="tyres">
+ <div class="wrap">
+  <div class="sec-h"><h2>Tyres fitted while you wait</h2><p>Choose the range that suits your driving. Every fitting includes new valves, balancing and disposal of your old tyres.</p></div>
+  <div class="tgrid2" id="tiers"></div>
+ </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.about p{color:var(--mute)}
+.art{border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#0f1a15,#1d3a2b)}
+.art svg{display:block;width:100%;height:auto}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.nums b{display:block;font:800 30px "Plus Jakarta Sans";color:var(--g)}.nums small{color:var(--mute);font-size:13px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about">
+ <div class="wrap about">
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 600 420">
+    <rect width="600" height="420" fill="none"/>
+    <g stroke="#2e5642" stroke-width="2"><line x1="0" y1="330" x2="600" y2="330"/><rect x="40" y="60" width="160" height="200" rx="8" fill="#16241d"/><rect x="400" y="60" width="160" height="200" rx="8" fill="#16241d"/></g>
+    <g fill="#2e5642"><rect x="58" y="82" width="124" height="10" rx="5"/><rect x="58" y="104" width="90" height="10" rx="5"/><rect x="418" y="82" width="124" height="10" rx="5"/><rect x="418" y="104" width="70" height="10" rx="5"/></g>
+    <rect x="180" y="250" width="240" height="14" rx="7" fill="#22c55e" opacity=".5"/>
+    <rect x="200" y="160" width="20" height="100" fill="#22c55e" opacity=".35"/><rect x="380" y="160" width="20" height="100" fill="#22c55e" opacity=".35"/>
+    <path d="M150 230 Q170 180 230 172 L270 140 Q300 124 350 126 L400 128 Q430 132 452 170 Q478 176 470 230 Z" fill="#eef3f0"/>
+    <path d="M282 146 L270 172 L330 172 L334 140 Q300 138 282 146Z M346 140 L342 172 L420 172 Q408 146 390 140Z" fill="#9fd8b5"/>
+    <circle cx="215" cy="232" r="32" fill="#0b1410"/><circle cx="215" cy="232" r="14" fill="#5b6560"/>
+    <circle cx="405" cy="232" r="32" fill="#0b1410"/><circle cx="405" cy="232" r="14" fill="#5b6560"/>
+    <rect x="290" y="205" width="62" height="16" rx="3" fill="#fff" stroke="#111"/><rect x="290" y="205" width="10" height="16" fill="#0b4ea2"/>
+    <circle cx="460" cy="190" r="6" fill="#ffd400"/>
+   </svg>
+  </div>
+  <div>
+   <div class="sec-h" style="margin-bottom:0"><h2>A family garage with four decades on the tools</h2></div>
+   <p>We've looked after local drivers for over 40 years. Our technicians are factory-trained across all major makes, we use quality parts that protect your warranty, and we explain every job in plain English before we start.</p>
+   <p>Can't get to us? We'll collect your car from home or work and drop it back once it's done.</p>
+   <div class="nums"><div><b>40+</b><small>Years in business</small></div><div><b>4.9★</b><small>Customer rating</small></div><div><b>12 mo</b><small>Guarantee on repairs</small></div></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.contact{background:var(--card);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px}
+.info{display:grid;gap:18px;align-content:start}
+.info div{display:flex;gap:14px}.info b{display:block;font-size:15px}.info span{color:var(--mute);font-size:15px}
+.hours{width:100%;border-collapse:collapse;font-size:14px}.hours td{padding:6px 0;border-bottom:1px solid var(--line)}.hours td+td{text-align:right;color:var(--mute)}
+.hours tr.today td{color:var(--gd);font-weight:600}
+form.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px}
+.cf label{display:grid;gap:6px;font-size:14px;font-weight:600}
+.cf input,.cf select,.cf textarea{min-height:48px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);font-size:16px;font-weight:400}
+.cf .full{grid-column:1/-1}
+.ok{grid-column:1/-1;display:none;padding:14px;border-radius:12px;background:var(--gs);color:var(--gd);font-weight:600}.ok.on{display:block}
+@media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form.cf{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="contact" id="contact">
+ <div class="wrap">
+  <div class="sec-h"><h2>Get in touch</h2><p>Call, drop in, or send a request and we'll come back to you within the hour during opening times.</p></div>
+  <div class="cgrid">
+   <div class="info">
+    <div><span class="ic">☎︎</span><p style="margin:0"><b>01 234 5678</b><span>Call us — sample number</span></p></div>
+    <div><span class="ic">✉︎</span><p style="margin:0"><b>hello@demogarage.ie</b><span>We reply same day</span></p></div>
+    <div><span class="ic">⌖</span><p style="margin:0"><b>Unit 1, Demo Business Park</b><span>Dublin</span></p></div>
+    <table class="hours" id="hours"></table>
+   </div>
+   <form class="cf" id="cf">
+    <label>Name<input id="cname" required autocomplete="name"></label>
+    <label>Phone<input id="cphone" type="tel" required autocomplete="tel"></label>
+    <label>Registration<input id="creg" placeholder="241-D-12345" style="text-transform:uppercase"></label>
+    <label>Service<select id="csvc"></select></label>
+    <label class="full">Message<textarea id="cmsg" rows="4"></textarea></label>
+    <button class="btn p full" type="submit">Request a callback</button>
+    <div class="ok" id="ok" role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+<style>
+footer{background:#0f1a15;color:#a9b8b0;padding:48px 0 28px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+footer .logo{color:#fff;margin-bottom:12px}footer h4{color:#fff;margin:0 0 12px;font-size:14px}
+footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
+.legal{border-top:1px solid #23362c;margin-top:36px;padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+ <div class="wrap">
+  <div class="fgrid">
+   <div><a class="logo" href="#top"><b>DG</b>Demo Garage</a><p>Servicing, repairs, NCT prep and tyres with transparent pricing and a 12-month guarantee.</p></div>
+   <div><h4>Services</h4><a href="#services">Full service</a><a href="#nct">Pre-NCT check</a><a href="#services">Diagnostics</a><a href="#tyres">Tyres</a></div>
+   <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><a href="#contact">Opening hours</a></div>
+   <div><h4>Visit</h4><p>Unit 1, Demo Business Park<br>Dublin</p></div>
+  </div>
+  <div class="legal"><span>© 2026 Demo Garage. Demo site.</span><span>Finance available • Transparent pricing</span></div>
+ </div>
+</footer>
+
+<script>
+const SB_URL='https://vilagjyyouadrwndtbdk.supabase.co',SB_KEY='sb_publishable_U8IigT9n1cvzgotPVqbxBA_PIB3h43p';
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// EU stars
+$('stars').innerHTML=[...Array(12)].map((_,i)=>{const a=i*Math.PI/6;return `<circle cx="${(9*Math.sin(a)).toFixed(2)}" cy="${(-9*Math.cos(a)).toFixed(2)}" r="1.5"/>`}).join('');
+
+// Trust strip
+const shield='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/></svg>';
+const user='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0z"/></svg>';
+const car='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11a2 2 0 0 1 2 2v4h-2v2h-3v-2H8v2H5v-2H3v-4a2 2 0 0 1 2-2zm2.2 0h9.6l-1-3H8.2zM7 15a1 1 0 1 0 0-2 1 1 0 0 0 0 2zm10 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>';
+const tick='<svg width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6" stroke="#fff" stroke-width="2.4" fill="none"/></svg>';
+$('trust').innerHTML=[[shield,'Approved Test Centre','Official pre-NCT checks'],[user,'Certified Technicians','Factory-trained experts'],[car,'Free Collection','We come to you'],[tick,'12-Month Guarantee','On all repairs']]
+ .map(([i,b,s])=>`<div><span class="ic">${i}</span><p style="margin:0"><b>${b}</b><small>${s}</small></p></div>`).join('');
+
+// Services (sample prices)
+const svcs=[
+ {id:'service',n:'Full Service',d:'Oil and filter change, 60+ point inspection, fluid top-ups and a full health report.',p:189},
+ {id:'interim',n:'Interim Service',d:'Oil and filter change plus essential safety checks between full services.',p:119},
+ {id:'nct',n:'Pre-NCT Check',d:'We test the items the NCT checks, so you can fix faults before test day.',p:59},
+ {id:'diag',n:'Diagnostics',d:'Warning light on? We read the fault codes and explain exactly what\u2019s wrong.',p:65},
+ {id:'brakes',n:'Brakes & Discs',d:'Pads, discs and fluid replaced with quality parts. Price per axle.',p:149},
+ {id:'aircon',n:'Air-Con Regas',d:'Leak check and full regas so your system blows cold again.',p:79}
+];
+const addBtn=s=>`<button type="button" class="btn" data-book="${s.id}">Book</button>`;
+function renderSvcs(){
+ $('sgrid').innerHTML=svcs.map(s=>`<article class="svc"><h3>${s.n}</h3><p>${s.d}</p><div class="row"><span class="from">from <b>€${s.p}</b></span>${addBtn(s)}</div></article>`).join('');
+ if($('res').classList.contains('on')&&mode==='w')renderRes();
+}
+$('csvc').innerHTML='<option>General enquiry</option>'+svcs.map(s=>`<option>${s.n}</option>`).join('')+'<option>Tyres</option>';
+
+// Steps
+$('steps').innerHTML=[['Enter your reg','Type your registration into the plate for an instant price.'],['Pick a time','Choose a slot that suits you, or ask us to collect the car.'],['We do the work','Certified technicians fix it, and we call before any extra work.'],['Drive away','Pay on collection, with a 12-month guarantee on repairs.']]
+ .map(([h,p],i)=>`<div><b>${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+// Tyres
+const tiers=[
+ {id:'t-budget',n:'Budget',d:'Dependable everyday tyres for lower-mileage drivers.',grip:55,life:55,p:69},
+ {id:'t-mid',n:'Mid-range',d:'The best balance of grip, wear and price for most cars.',grip:75,life:75,p:95,best:1},
+ {id:'t-prem',n:'Premium',d:'Top brands with the shortest wet braking and longest life.',grip:95,life:90,p:135}
+];
+$('tiers').innerHTML=tiers.map(t=>`<div class="tier${t.best?' best':''}"><h3>${t.n}</h3><p>${t.d}</p><small>Wet grip</small><div class="bar"><i style="width:${t.grip}%"></i></div><small>Tread life</small><div class="bar"><i style="width:${t.life}%"></i></div><div class="row" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="from" style="font-size:13px;color:var(--mute)">from <b style="font:800 22px 'Plus Jakarta Sans';color:var(--ink)">€${t.p}</b> fitted</span><button type="button" class="btn" data-book="${t.id}">Book</button></div></div>`).join('')
+ +'';
+svcs.push(...tiers.map(t=>({id:t.id,n:t.n+' tyre',p:t.p})));
+
+// Quote card
+let mode='w';
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+ mode=b.dataset.t; if($('res').classList.contains('on'))renderRes();
+}));
+const counties={C:'Corcaigh',CE:'An Clár',CN:'An Cabhán',CW:'Ceatharlach',D:'Baile Átha Cliath',DL:'Dún na nGall',G:'Gaillimh',KE:'Cill Dara',KK:'Cill Chainnigh',KY:'Ciarraí',L:'Luimneach',LD:'An Longfort',LH:'Lú',LM:'Liatroim',LS:'Laois',MH:'An Mhí',MN:'Muineachán',MO:'Maigh Eo',OY:'Uíbh Fhailí',RN:'Ros Comáin',SO:'Sligeach',T:'Tiobraid Árann',W:'Port Láirge',WH:'An Iarmhí',WX:'Loch Garman',WW:'Cill Mhantáin'};
+const parse=v=>{const m=v.toUpperCase().replace(/[\s-]+/g,'').match(/^(\d{2,3})([A-Z]{1,2})(\d{1,6})$/);if(!m)return null;
+ // two-letter county codes first, then single letter
+ return counties[m[2]]?{y:m[1],c:m[2],n:m[3]}:null};
+$('reg').addEventListener('input',e=>{
+ const r=parse(e.target.value);$('county').textContent=r?counties[r.c]:'';$('err').textContent='';
+});
+$('reg').addEventListener('blur',e=>{const r=parse(e.target.value);if(r)e.target.value=`${r.y}-${r.c}-${r.n}`});
+let reg=null;
+function renderRes(){
+ const list=mode==='w'?svcs.filter(s=>!s.id.startsWith('t-')):svcs.filter(s=>s.id.startsWith('t-'));
+ $('res').innerHTML=`<p><b style="color:var(--ink)">${esc(reg.y+'-'+reg.c+'-'+reg.n)}</b> · ${esc(counties[reg.c])} · 20${esc(reg.y.slice(0,2))} car. Sample prices:</p>`+
+  list.map(s=>`<div class="opt"><span><b>${esc(s.n)}</b><small>from €${s.p}${s.id.startsWith('t-')?' per tyre fitted':''}</small></span>${addBtn(s)}</div>`).join('');
+}
+$('qform').addEventListener('submit',e=>{
+ e.preventDefault();const r=parse($('reg').value);
+ if(!r){$('err').textContent='Enter an Irish reg like 241-D-12345';$('res').classList.remove('on');return}
+ reg=r;$('reg').value=`${r.y}-${r.c}-${r.n}`;renderRes();$('res').classList.add('on');$('creg').value=$('reg').value;
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(!b)return;const sv=svcs.find(x=>x.id===b.dataset.book);if(!sv)return;
+ const opt=[...$('csvc').options].find(o=>o.text===sv.n);$('csvc').value=opt?opt.text:(b.dataset.book.startsWith('t-')?'Tyres':'General enquiry');
+ if(!opt)$('cmsg').value='I\u2019d like to book: '+sv.n;location.hash='contact';$('cname').focus({preventScroll:true})});
+renderSvcs();
+$('menu').addEventListener('click',()=>$('drawer').classList.toggle('on'));
+document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>$('drawer').classList.remove('on')));
+
+// Hours + open status
+const hrs=[['Sunday',null],['Monday',[8,18]],['Tuesday',[8,18]],['Wednesday',[8,18]],['Thursday',[8,18]],['Friday',[8,18]],['Saturday',[9,13]]];
+const now=new Date(),dow=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+$('hours').innerHTML=[1,2,3,4,5,6,0].map(i=>`<tr${i===dow?' class="today"':''}><td>${hrs[i][0]}</td><td>${hrs[i][1]?hrs[i][1].map(x=>String(x).padStart(2,'0')+':00').join(' – '):'Closed'}</td></tr>`).join('');
+const t=hrs[dow][1],isOpen=t&&h>=t[0]&&h<t[1];
+$('open').textContent=isOpen?'Open Now':'Closed Now';$('open').classList.toggle('closed',!isOpen);
+
+// NCT checker
+$('ncheck').addEventListener('click',()=>{
+ const y=parseInt($('year').value,10),cy=now.getFullYear(),o=$('nout');
+ if(!y||y<1980||y>cy){o.innerHTML='Enter a year between 1980 and '+cy+'.';o.classList.add('on');return}
+ const age=cy-y;let next;
+ if(age<4)next=y+4;else if(age<10){next=y+4+Math.ceil((age-4)/2)*2;if(next>y+10)next=y+10}else next=cy;
+ if(next<cy)next=cy;
+ o.innerHTML=`<span>Your next NCT is likely due in</span><b>${next}</b><span>${age<4?'Its first test is at 4 years old.':age<10?'Tested every 2 years until it\u2019s 10.':'Cars over 10 years are tested every year.'}</span>`;
+ o.classList.add('on');
+});
+
+// Contact form
+$('cf').addEventListener('submit',e=>{e.preventDefault();
+ if(!$('cname').value.trim()||!$('cphone').value.trim()){$('ok').textContent='Please add your name and phone number.';$('ok').classList.add('on');return}
+ const name=$('cname').value.trim(),btn=e.target.querySelector('button[type=submit]');btn.disabled=true;$('ok').textContent='Sending…';$('ok').classList.add('on');
+ fetch(SB_URL+'/rest/v1/garage_enquiries',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({name,phone:$('cphone').value.trim(),reg:$('creg').value.trim().toUpperCase().slice(0,20),message:(($('csvc').value||'')+' \u2014 '+$('cmsg').value.trim()).slice(0,4000)})})
+ .then(r=>{if(!r.ok)throw 0;$('ok').textContent='Thanks '+name+', we\u2019ve got your request and will call you back shortly.';e.target.reset()})
+ .catch(()=>{$('ok').textContent='Sorry, that didn\u2019t send. Please call us on 01 234 5678.'})
+ .finally(()=>{btn.disabled=false})});
+}
+</script>
+
+</body>
+</html>
