@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo Garage · Dashboard</title>
+<title>Escargo · Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@ dialog form{display:grid;gap:12px}dialog h3{margin:0}.f2{display:grid;grid-templ
 <!-- Sign in -->
 <section class="login hide" id="login">
  <form class="lcard" id="lform">
-  <a class="logo" href="index.html"><b>DG</b>Demo Garage</a>
+  <a class="logo" href="index.html"><b>es</b>Escargo</a>
   <h1 id="lh">Staff sign in</h1>
   <p id="lp">Sign in to see bookings, customers and enquiries.</p>
   <label>Email<input id="lemail" type="email" autocomplete="email" required></label>
@@ -111,7 +111,7 @@ dialog form{display:grid;gap:12px}dialog h3{margin:0}.f2{display:grid;grid-templ
 <!-- App -->
 <div class="app hide" id="app">
  <aside id="side">
-  <a class="logo" href="index.html"><b>DG</b>Demo Garage</a>
+  <a class="logo" href="index.html"><b>es</b>Escargo</a>
   <button class="nav on" data-v="overview"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Dashboard</button>
   <button class="nav" data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Bookings<span class="n" id="nB">0</span></button>
   <button class="nav" data-v="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Customers<span class="n" id="nC">0</span></button>
@@ -132,7 +132,7 @@ dialog form{display:grid;gap:12px}dialog h3{margin:0}.f2{display:grid;grid-templ
    <select id="month" aria-label="Month"></select>
    <button class="btn" id="export">Export</button>
    <button class="btn p" id="newB">+ New booking</button>
-   <div class="avatar" id="av" title="">DG</div>
+   <div class="avatar" id="av" title="">es</div>
   </div>
   <div class="banner hide" id="banner"></div>
 
@@ -275,7 +275,7 @@ async function boot(session){
  if(!staff){await sb.auth.signOut();showLogin('You\u2019re signed in as '+email+', but the dashboard couldn\u2019t load your access. Please try again.',true);return}
  $('login').classList.add('hide');$('app').classList.remove('hide');
  ME={id:session.user.id,role:staff.role};$('teamNav').classList.toggle('hide',staff.role!=='owner');
- $('av').textContent=(email[0]||'D').toUpperCase();$('av').title=email+' ('+staff.role+')';
+ $('av').textContent=(email[0]||'E').toUpperCase();$('av').title=email+' ('+staff.role+')';
  await load();
 }
 
@@ -451,7 +451,7 @@ $('export').onclick=()=>{
  else if(view==='enquiries'){rows=[['Received','Name','Phone','Reg','Message','Called back'],...D.enquiries.map(e=>[e.created_at,e.name,e.phone,e.reg,e.message,e.handled])];name='enquiries'}
  else{const bs=view==='overview'?D.bookings.filter(b=>ym(b.booking_date)===m):D.bookings.filter(matchQ);rows=[['Booking','Customer','Service','Category','Reg','Date','Price','Status'],...bs.map(b=>['#'+b.ref,D.cById[b.customer_id]?.name||'',b.service,b.category,b.reg,b.booking_date,b.price,b.status])];name='bookings'+(view==='overview'?'-'+m:'')}
  const csv=rows.map(r=>r.map(v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`demo-garage-${name}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download=`escargo-${name}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
 </script>
 </body>
