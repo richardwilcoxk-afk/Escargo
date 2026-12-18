@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f8fa,#0d1210);--card:light-dark(#fff,#151c19);--ink:light-dark(#111614,#eef3f0);--mute:light-dark(#5b6560,#9aa7a1);--line:light-dark(#e6eae8,#25302b);--g:#22c55e;--gd:#16a34a;--gs:light-dark(#e9f9ef,#123222);--blue:#0b4ea2}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#0d1210);--card:light-dark(#fff,#151c19);--ink:light-dark(#111614,#eef3f0);--mute:light-dark(#5b6560,#9aa7a1);--line:light-dark(#e6eae8,#25302b);--g:#22c55e;--gd:#16a34a;--gs:light-dark(#e9f9ef,#123222);--blue:#0b4ea2}
+:root,:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
@@ -61,7 +61,12 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card)
 </header>
 
 <style>
-.hero{padding:72px 0 40px;background:radial-gradient(900px 400px at 80% 10%,var(--gs),transparent 70%)}
+.hero{padding:72px 0 40px;background:#fff}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .hcar{position:absolute;z-index:-1;left:-6%;bottom:-30px;width:min(1080px,78vw);height:auto;opacity:.55;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 62%,transparent 100%),linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent 0,#000 30%,#000 62%,transparent 100%),linear-gradient(0deg,transparent 0,#000 30%,#000 70%,transparent 100%);mask-composite:intersect}
+@media(max-width:900px){.hero .hcar{width:130vw;left:-15%;bottom:auto;top:150px;opacity:.22}}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
 .hero h1{font-size:clamp(44px,6.4vw,80px);line-height:1.02}.hero h1 span{display:block;color:var(--g)}
 .lead{font-size:18px;color:var(--mute);max-width:470px;margin:24px 0 32px}
@@ -98,6 +103,50 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card)
 @media(max-width:900px){.hgrid{grid-template-columns:minmax(0,1fr);gap:40px}}
 </style>
 <section class="hero" id="top">
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 380" class="hcar" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f3f5f4"/><stop offset=".8" stop-color="#d9dfdc"/><stop offset="1" stop-color="#b9c2be"/></linearGradient>
+  <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a52"/><stop offset=".55" stop-color="#1c252b"/><stop offset="1" stop-color="#0f1519"/></linearGradient>
+  <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f0"/><stop offset="1" stop-color="#9aa5a1"/></linearGradient>
+  <radialGradient id="cs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#0d1210" stop-opacity=".35"/><stop offset="1" stop-color="#0d1210" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ </defs>
+ <ellipse cx="500" cy="338" rx="470" ry="30" fill="url(#cs)"/>
+ <!-- body -->
+ <path d="M70 262c-6-30 4-58 30-70l70-22c40-10 70-14 110-16l70-4c40-34 100-78 160-92 70-14 170-12 240 4 50 12 92 42 130 76l40 6c40 6 66 22 74 46l6 26c4 20-2 40-16 52l-24 10H818a92 92 0 0 0-180 0H352a92 92 0 0 0-180 0H104c-18 0-30-6-34-20z" fill="url(#cb)" stroke="#c9d1cd" stroke-width="2"/>
+ <!-- shoulder highlight -->
+ <path d="M120 196c120-30 300-40 470-38 140 2 240 10 300 22" fill="none" stroke="url(#hl)" stroke-width="5" stroke-linecap="round"/>
+ <!-- lower crease -->
+ <path d="M180 250c100 0 160-2 200-2M560 250h86m176 0c30 0 50-2 70-6" fill="none" stroke="#c3ccc8" stroke-width="2"/>
+ <!-- windows -->
+ <path d="M372 152c38-32 92-70 144-82 32-6 70-8 102-8v90H404c-20 0-36 0-32 0z" fill="url(#cg)"/>
+ <path d="M636 62c52 0 98 6 132 16 34 10 66 34 94 64 4 6 0 10-8 10H636z" fill="url(#cg)"/>
+ <path d="M622 60h14v94h-14z" fill="#e8ecea"/>
+ <path d="M396 140c40-30 90-60 140-70" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+ <!-- door lines and handles -->
+ <path d="M628 156v96M446 156c-4 30-6 60-4 94M808 160c6 28 8 56 6 86" fill="none" stroke="#c3ccc8" stroke-width="2"/>
+ <rect x="560" y="176" width="40" height="7" rx="3.5" fill="#cfd6d2"/><rect x="740" y="176" width="40" height="7" rx="3.5" fill="#cfd6d2"/>
+ <!-- mirror -->
+ <path d="M398 148c-8-10-2-20 12-20 14 0 18 10 12 20z" fill="#eef1f0" stroke="#c9d1cd" stroke-width="2"/>
+ <!-- lights -->
+ <path d="M920 206c22 4 38 14 44 28h-34c-8-8-12-18-10-28z" fill="#d61f1f" opacity=".85"/>
+ <path d="M86 208c22-10 52-16 84-18-6 12-18 20-34 24H92z" fill="#e8f3ff" stroke="#b5c3cf" stroke-width="2"/>
+ <path d="M76 266h40" stroke="#a9b3af" stroke-width="6" stroke-linecap="round"/>
+ <!-- wheel arches shadow -->
+ <path d="M172 302a90 90 0 0 1 180 0M638 302a90 90 0 0 1 180 0" fill="none" stroke="#9aa5a1" stroke-width="4"/>
+ <path d="M178 304a84 84 0 0 1 168 0zM644 304a84 84 0 0 1 168 0z" fill="#2b3236"/>
+ <!-- wheels -->
+ <g id="w">
+  <circle cx="262" cy="304" r="70" fill="#1a1f22"/>
+  <circle cx="262" cy="304" r="46" fill="url(#cr)"/>
+  <circle cx="262" cy="304" r="44" fill="none" stroke="#6f7a76" stroke-width="2"/>
+  <g stroke="#7d8884" stroke-width="7" stroke-linecap="round">
+   <path d="M262 266v24M262 318v24M224 304h24M276 304h24M235 277l17 17M272 314l17 17M289 277l-17 17M252 314l-17 17"/>
+  </g>
+  <circle cx="262" cy="304" r="12" fill="#e7ebea" stroke="#7d8884" stroke-width="3"/>
+ </g>
+ <use href="#w" x="466"/>
+</svg>
  <div class="wrap hgrid">
   <div>
    <h1>Expert Car Care, <span>Made Simple.</span></h1>
